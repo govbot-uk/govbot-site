@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>GovBot Admin Panel</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="admin-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>GOVBOT</h1>
+        <span class="version">v2.0.1</span>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-section="dashboard">
+          <span class="nav-icon">📊</span>
+          Dashboard
+        </button>
+        <button class="nav-item" data-section="feeds">
+          <span class="nav-icon">📡</span>
+          Feeds
+        </button>
+        <button class="nav-item" data-section="users">
+          <span class="nav-icon">👥</span>
+          Users
+        </button>
+        <button class="nav-item" data-section="moderation">
+          <span class="nav-icon">🛡️</span>
+          Moderation
+        </button>
+        <button class="nav-item" data-section="logs">
+          <span class="nav-icon">📋</span>
+          Logs
+        </button>
+        <button class="nav-item" data-section="settings">
+          <span class="nav-icon">⚙️</span>
+          Settings
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="status-indicator">
+          <span class="status-dot online"></span>
+          Bot Online
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Dashboard Section -->
+      <section id="dashboard" class="content-section active">
+        <header class="section-header">
+          <h2>SYSTEM DASHBOARD</h2>
+          <span class="timestamp">Last updated: <span id="lastUpdate">--:--:--</span></span>
+        </header>
+        
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value">847</div>
+            <div class="stat-label">Active Users</div>
+            <div class="stat-change positive">+12.3%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">23</div>
+            <div class="stat-label">Active Feeds</div>
+            <div class="stat-change">0%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">1,284</div>
+            <div class="stat-label">Commands Today</div>
+            <div class="stat-change positive">+5.7%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">99.9%</div>
+            <div class="stat-label">Uptime</div>
+            <div class="stat-change">-</div>
+          </div>
+        </div>
+
+        <div class="activity-feed">
+          <h3>RECENT ACTIVITY</h3>
+          <div class="activity-list">
+            <div class="activity-item">
+              <span class="activity-type command">COMMAND</span>
+              <span class="activity-desc">User#1234 used /help in General</span>
+              <span class="activity-time">2 min ago</span>
+            </div>
+            <div class="activity-item">
+              <span class="activity-type moderation">MOD</span>
+              <span class="activity-desc">User#5678 was warned for spam</span>
+              <span class="activity-time">5 min ago</span>
+            </div>
+            <div class="activity-item">
+              <span class="activity-type feed">FEED</span>
+              <span class="activity-desc">New post from NASA RSS Feed</span>
+              <span class="activity-time">12 min ago</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feeds Section -->
+      <section id="feeds" class="content-section">
+        <header class="section-header">
+          <h2>FEED MANAGEMENT</h2>
+          <button class="header-action">Export Feeds</button>
+        </header>
+        
+        <div class="feed-list" id="feedList">
+          <!-- Will be populated by JavaScript -->
+        </div>
+        
+        <div class="new-feed-container">
+          <h3>ADD NEW FEED</h3>
+          <form id="newFeedForm" onsubmit="return false;">
+            <div class="form-group">
+              <label for="feedName">Feed Name:</label>
+              <input type="text" id="feedName" name="feedName" required />
+            </div>
+            <div class="form-group">
+              <label for="feedUrl">Feed URL:</label>
+              <input type="url" id="feedUrl" name="feedUrl" required />
+            </div>
+            <button type="submit">Add Feed</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Users Section -->
+      <section id="users" class="content-section">
+        <header class="section-header">
+          <h2>USER MANAGEMENT</h2>
+          <div class="header-controls">
+            <input type="search" placeholder="Search users..." class="search-input" />
+            <button class="header-action">Add User</button>
+          </div>
+        </header>
+        
+        <div class="data-table">
+          <table>
+            <thead>
+              <tr>
+                <th>User ID</th>
+                <th>Username</th>
+                <th>Role</th>
+                <th>Joined</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#1234567890</td>
+                <td>AdminUser</td>
+                <td><span class="role-badge admin">ADMIN</span></td>
+                <td>2024-01-15</td>
+                <td><span class="status-badge active">ACTIVE</span></td>
+                <td>
+                  <button class="action-btn">Edit</button>
+                  <button class="action-btn danger">Ban</button>
+                </td>
+              </tr>
+              <tr>
+                <td>#0987654321</td>
+                <td>RegularUser</td>
+                <td><span class="role-badge member">MEMBER</span></td>
+                <td>2024-03-22</td>
+                <td><span class="status-badge active">ACTIVE</span></td>
+                <td>
+                  <button class="action-btn">Edit</button>
+                  <button class="action-btn danger">Ban</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Moderation Section -->
+      <section id="moderation" class="content-section">
+        <header class="section-header">
+          <h2>MODERATION QUEUE</h2>
+          <div class="filter-tabs">
+            <button class="tab-btn active">All</button>
+            <button class="tab-btn">Pending</button>
+            <button class="tab-btn">Resolved</button>
+          </div>
+        </header>
+        
+        <div class="moderation-list">
+          <div class="mod-item">
+            <div class="mod-header">
+              <span class="mod-type warning">WARNING</span>
+              <span class="mod-user">User#9999</span>
+              <span class="mod-time">10 minutes ago</span>
+            </div>
+            <div class="mod-content">
+              <p>Spam detection triggered: Posted same message 5 times</p>
+              <div class="mod-actions">
+                <button class="action-btn">Dismiss</button>
+                <button class="action-btn warning">Warn User</button>
+                <button class="action-btn danger">Ban User</button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="mod-item">
+            <div class="mod-header">
+              <span class="mod-type report">REPORT</span>
+              <span class="mod-user">User#1111</span>
+              <span class="mod-time">1 hour ago</span>
+            </div>
+            <div class="mod-content">
+              <p>Reported by User#2222: Inappropriate language</p>
+              <div class="mod-actions">
+                <button class="action-btn">View Context</button>
+                <button class="action-btn warning">Take Action</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Logs Section -->
+      <section id="logs" class="content-section">
+        <header class="section-header">
+          <h2>SYSTEM LOGS</h2>
+          <button class="header-action">Download Logs</button>
+        </header>
+        
+        <div class="log-viewer">
+          <div class="log-filters">
+            <select class="log-level">
+              <option>All Levels</option>
+              <option>Error</option>
+              <option>Warning</option>
+              <option>Info</option>
+              <option>Debug</option>
+            </select>
+            <input type="date" class="log-date" />
+          </div>
+          
+          <div class="log-entries">
+            <div class="log-entry error">
+              <span class="log-time">2025-01-20 14:23:45</span>
+              <span class="log-level-badge">ERROR</span>
+              <span class="log-message">Failed to fetch feed: Connection timeout</span>
+            </div>
+            <div class="log-entry warning">
+              <span class="log-time">2025-01-20 14:22:30</span>
+              <span class="log-level-badge">WARN</span>
+              <span class="log-message">Rate limit approaching for API calls</span>
+            </div>
+            <div class="log-entry info">
+              <span class="log-time">2025-01-20 14:20:15</span>
+              <span class="log-level-badge">INFO</span>
+              <span class="log-message">Bot successfully connected to Discord</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings Section -->
+      <section id="settings" class="content-section">
+        <header class="section-header">
+          <h2>BOT SETTINGS</h2>
+        </header>
+        
+        <div class="settings-grid">
+          <div class="settings-card">
+            <h3>GENERAL</h3>
+            <div class="setting-item">
+              <label>Bot Prefix</label>
+              <input type="text" value="!" />
+            </div>
+            <div class="setting-item">
+              <label>Default Language</label>
+              <select>
+                <option>English</option>
+                <option>Spanish</option>
+                <option>French</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="settings-card">
+            <h3>PERMISSIONS</h3>
+            <div class="setting-item">
+              <label>Admin Role</label>
+              <input type="text" value="@Administrator" />
+            </div>
+            <div class="setting-item">
+              <label>Mod Role</label>
+              <input type="text" value="@Moderator" />
+            </div>
+          </div>
+          
+          <div class="settings-card">
+            <h3>FEATURES</h3>
+            <div class="setting-toggle">
+              <label>Auto-moderation</label>
+              <input type="checkbox" checked />
+            </div>
+            <div class="setting-toggle">
+              <label>Feed Updates</label>
+              <input type="checkbox" checked />
+            </div>
+            <div class="setting-toggle">
+              <label>Welcome Messages</label>
+              <input type="checkbox" />
+            </div>
+          </div>
+        </div>
+        
+        <button class="save-settings">Save All Settings</button>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Navigation
+      const navItems = document.querySelectorAll('.nav-item');
+      const sections = document.querySelectorAll('.content-section');
+      
+      navItems.forEach(item => {
+        item.addEventListener('click', () => {
+          const targetSection = item.dataset.section;
+          
+          navItems.forEach(nav => nav.classList.remove('active'));
+          sections.forEach(section => section.classList.remove('active'));
+          
+          item.classList.add('active');
+          document.getElementById(targetSection).classList.add('active');
+        });
+      });
+
+      // Update timestamp
+      function updateTimestamp() {
+        const now = new Date();
+        document.getElementById('lastUpdate').textContent = 
+          now.toLocaleTimeString();
+      }
+      setInterval(updateTimestamp, 1000);
+      updateTimestamp();
+
+      // EXISTING FEEDS FUNCTIONALITY - PRESERVED
+      const feedList = document.getElementById("feedList");
+      const newFeedForm = document.getElementById("newFeedForm");
+
+      async function loadFeeds() {
+        try {
+          const response = await fetch("/api/feeds");
+          const feeds = await response.json();
+          
+          feedList.innerHTML = "";
+          feeds.forEach(feed => {
+            const feedItem = document.createElement("div");
+            feedItem.className = "feed-item";
+            feedItem.innerHTML = `
+              <div class="feed-info">
+                <h3>${feed.name}</h3>
+                <p>${feed.uri}</p>
+              </div>
+              <div class="feed-status">
+                <span class="status-badge active">ACTIVE</span>
+                <button data-id="${feed.id}" class="delete-feed">Delete</button>
+              </div>
+            `;
+            feedList.appendChild(feedItem);
+          });
+
+          document.querySelectorAll(".delete-feed").forEach(button => {
+            button.addEventListener("click", async (e) => {
+              const feedId = e.target.getAttribute("data-id");
+              await fetch(`/api/feeds/${feedId}`, { method: "DELETE" });
+              loadFeeds();
+            });
+          });
+        } catch (error) {
+          console.error('Failed to load feeds:', error);
+          feedList.innerHTML = '<div class="error-message">Failed to load feeds</div>';
+        }
+      }
+
+      newFeedForm.addEventListener("submit", async () => {
+        const formData = new FormData(newFeedForm);
+        const newFeed = {
+          name: formData.get("feedName"),
+          uri: formData.get("feedUrl")
+        };
+        
+        await fetch("/api/feeds/new", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(newFeed)
+        });
+        
+        newFeedForm.reset();
+        loadFeeds();
+      });
+
+      // Initial load
+      loadFeeds();
+    });
+  </script>
+</body>
+</html>
